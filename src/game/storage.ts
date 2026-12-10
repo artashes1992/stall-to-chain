@@ -40,13 +40,23 @@ export function memoryStore(): KeyValueStore & { data: Map<string, string> } {
   };
 }
 
+/** Метка для сохранения, которое есть, но не читается как JSON. */
+const CORRUPT = Symbol('corrupt');
+
+/** null — сохранения нет; CORRUPT — есть, но битое; иначе разобранный JSON. */
 function readJson(store: KeyValueStore | null, key: string): unknown {
   if (!store) return null;
+  let raw: string | null;
   try {
-    const raw = store.getItem(key);
-    return raw ? JSON.parse(raw) : null;
+    raw = store.getItem(key);
   } catch {
     return null;
+  }
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return CORRUPT;
   }
 }
 

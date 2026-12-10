@@ -110,7 +110,8 @@ export function adaptPriceMemory(adapt: AdaptationState, day: number, items: Pri
     const mem = adapt.priceMemory[it.id];
     const hike = it.prevPrice > 0 ? it.price / it.prevPrice - 1 : 0;
     const sensFrom = mem.sensitivity;
-    if (hike > R.hikeThreshold && it.onShelf) {
+    // Допуск 1e-9: 55/50 − 1 в float чуть больше 0,1, а ровно +10% резким не считается.
+    if (hike > R.hikeThreshold + 1e-9 && it.onShelf) {
       mem.sensitivity = round3(Math.min(R.sensitivityMax, mem.sensitivity + R.hikeImpact * (hike - 0.05)));
       if (mem.sensitivity !== sensFrom) {
         changes.push({

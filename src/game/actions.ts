@@ -2,7 +2,7 @@
 // и пишет запись в ленту «Что произошло».
 
 import { resetAdaptation, supplierDiscount } from './adaptation.ts';
-import { AUTOMATION_BY_ID, PRODUCT_BY_ID, STAGES } from './data.ts';
+import { AUTOMATION_BY_ID, PRODUCT_BY_ID, RULES, STAGES } from './data.ts';
 import { effectiveElasticity, effectiveRef, expectedDemand } from './demand.ts';
 import { recommendOrder } from './forecast.ts';
 import {
@@ -112,7 +112,7 @@ export function setPrice(game: GameState, adapt: AdaptationState, id: ProductId,
   const ref = effectiveRef(adapt, id);
   const change = p / before - 1;
   const warn =
-    change > 0.1
+    change > RULES.prices.hikeThreshold + 1e-9
       ? ' Подъём больше 10% за день: вечером вырастет чувствительность покупателей к цене этого товара.'
       : p > ref * 1.1
         ? ' Цена заметно выше ожидаемой — пострадает удовлетворённость ценой.'
