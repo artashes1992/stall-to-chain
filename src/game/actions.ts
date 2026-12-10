@@ -91,7 +91,7 @@ export function buyProduct(
       : def.shelfLife === 1
         ? 'Годен только сегодня — непроданное спишется вечером.'
         : `Годен до дня ${expiresOn} включительно.`;
-  const detail = `${shelf} На складе ${stockOf(game, id)} ${def.unit}. В кассе ${fmtMoney(game.cash)}.${discount ? ` Скидка поставщика ${fmtPct(discount)}.` : ''}`;
+  const detail = `${shelf} На складе ${stockOf(game, id)} ${def.unit}${def.unit.endsWith('.') ? '' : '.'} В кассе ${fmtMoney(game.cash)}.${discount ? ` Скидка поставщика ${fmtPct(discount)}.` : ''}`;
   const message = `Закуплено: ${def.icon} ${def.name} × ${qty} = ${fmtMoney(total)}`;
   if (!opts.silent) pushFeed(game, { kind: 'action', title: message, detail });
   return { ok: true, message, detail };

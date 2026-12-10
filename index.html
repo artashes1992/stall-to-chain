@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Браузерная игра про магазин, учёт и автоматизацию. Игра подстраивается под действия игрока." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>" />
+    <title>От ларька до торговой сети</title>
+  </head>
+  <body>
+    <a class="skip" href="#view">К содержимому</a>
+    <div class="app">
+      <header class="topbar" id="topbar"></header>
+      <div class="layout">
+        <main class="main">
+          <div class="banners" id="banners"></div>
+          <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы"></nav>
+          <div class="view" id="view" role="tabpanel" tabindex="-1"></div>
+        </main>
+        <aside class="feed" id="feed" aria-label="Что произошло"></aside>
+      </div>
+      <footer class="footer" id="footer"></footer>
+    </div>
+    <div class="modal" id="modal" hidden></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <noscript>Для игры нужен JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
