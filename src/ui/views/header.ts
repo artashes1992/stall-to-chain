@@ -1,6 +1,7 @@
 import { EVENT_BY_ID, RULES, STAGES, WEEKDAYS_FULL } from '../../game/data.ts';
 import { dailyFixedCosts, fmtMoney, fmtNum, fmtPct, has, weekdayOf } from '../../game/state.ts';
 import { esc, type ViewCtx } from '../html.ts';
+import { plural } from '../../game/simulate.ts';
 
 export function headerView({ game }: ViewCtx): string {
   const wd = WEEKDAYS_FULL[weekdayOf(game.day)];
@@ -48,7 +49,7 @@ export function bannersView({ game, adapt, ui }: ViewCtx): string {
   }
   if (game.status === 'won') {
     out.push(
-      `<div class="banner banner--win">🏆 Вы построили торговую сеть за ${game.wonOnDay} ${game.wonOnDay === 1 ? 'день' : 'дней'}. Можно играть дальше.</div>`,
+      `<div class="banner banner--win">🏆 Вы построили торговую сеть за ${game.wonOnDay} ${plural(game.wonOnDay ?? 0, 'день', 'дня', 'дней')}. Можно играть дальше.</div>`,
     );
   }
   if (game.event) {

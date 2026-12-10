@@ -1,5 +1,5 @@
 // Скриншоты основных экранов: npm run build && npm run screenshots
-// Нужен установленный Chrome/Chromium. Путь можно задать переменной CHROME_PATH.
+// Нужен установленный Chrome, Chromium или Edge. Путь можно задать переменной CHROME_PATH.
 // Игра проходится настоящими кликами по интерфейсу с фиксированным seed, поэтому кадры воспроизводимы.
 
 import { existsSync, mkdirSync } from 'node:fs';
@@ -16,6 +16,8 @@ const candidates = [
   process.env.CHROME_PATH,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
