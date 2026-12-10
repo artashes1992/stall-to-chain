@@ -1353,6 +1353,8 @@ input {
   inset: 0;
   z-index: 50;
   display: grid;
+  /* Колонка не шире экрана: иначе 100% у окна считается от раздутой по содержимому колонки. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 16px;
 }
@@ -1397,6 +1399,7 @@ input {
 }
 
 .modal__body {
+  min-width: 0;
   padding: 4px 20px 12px;
   overflow-y: auto;
 }
@@ -1736,6 +1739,35 @@ input {
   .btn--buy {
     margin-left: 0;
     width: 100%;
+  }
+
+  .modal {
+    padding: 8px;
+  }
+
+  .modal__dialog {
+    max-height: calc(100vh - 16px);
+  }
+
+  .modal__head,
+  .modal__body,
+  .modal__foot {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .modal__foot {
+    flex-wrap: wrap;
+  }
+
+  .modal__foot .btn {
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+
+  .receipt {
+    font-size: 12px;
+    padding: 12px;
   }
 }
 
